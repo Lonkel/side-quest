@@ -1108,12 +1108,13 @@ function updateSummary() {
   const monthPrefix = `${selectedYear}-${selectedMonth}`;
 
   const monthExpenses = expenses
-    .filter(e => e.date && e.date.startsWith(monthPrefix))
-    .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
-
+  .filter(e => e.date && e.date.startsWith(monthPrefix))
+  .filter(e => e.category !== 'income')
+  .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+  
   const monthExpensesWithoutFixedEtf = expenses
     .filter(e => e.date && e.date.startsWith(monthPrefix))
-    .filter(e => e.category !== 'fixed' && e.category !== 'etf')
+    .filter(e => e.category !== 'fixed' && e.category !== 'etf' && e.category !== 'income')
     .reduce((sum, e) => {
     const val = Number(e.amount) || 0;
     if (e.category === 'income') {
@@ -1159,10 +1160,10 @@ function getNetBudgetSeriesForYear() {
     const [y, m] = key.split('-');
     const monthPrefix = `${y}-${m}`;
 
-    // variable Ausgaben (ohne fixed/etf)
+    // variable Ausgaben (ohne fixed/etf/rückzahlung)
     const monthExpensesWithoutFixedEtf = expenses
       .filter(e => e.date && e.date.startsWith(monthPrefix))
-      .filter(e => e.category !== 'fixed' && e.category !== 'etf')
+      .filter(e => e.category !== 'fixed' && e.category !== 'etf' && e.category !== 'income')
       .reduce((sum, e) => {
     const val = Number(e.amount) || 0;
     if (e.category === 'income') {
