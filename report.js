@@ -1114,7 +1114,7 @@ function updateSummary() {
   
   const monthExpensesWithoutFixedEtf = expenses
     .filter(e => e.date && e.date.startsWith(monthPrefix))
-    .filter(e => e.category !== 'fixed' && e.category !== 'etf' && e.category !== 'income')
+    .filter(e => e.category !== 'fixed' && e.category !== 'etf' && e.category !== 'income' && e.category !== 'sonderausgaben')
     .reduce((sum, e) => {
     const val = Number(e.amount) || 0;
     if (e.category === 'income') {
@@ -1163,7 +1163,7 @@ function getNetBudgetSeriesForYear() {
     // variable Ausgaben (ohne fixed/etf/rückzahlung)
     const monthExpensesWithoutFixedEtf = expenses
       .filter(e => e.date && e.date.startsWith(monthPrefix))
-      .filter(e => e.category !== 'fixed' && e.category !== 'etf' && e.category !== 'income')
+      .filter(e => e.category !== 'fixed' && e.category !== 'etf' && e.category !== 'income' && e.category !== 'sonderausgaben')
       .reduce((sum, e) => {
     const val = Number(e.amount) || 0;
     if (e.category === 'income') {
